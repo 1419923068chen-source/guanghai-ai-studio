@@ -1,0 +1,169 @@
+{
+  "1": {
+    "inputs": {
+      "ckpt_name": "%MODEL_NAME%"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "加载大模型 (Illustrious)"
+    }
+  },
+  "2": {
+    "inputs": {
+      "stop_at_clip_layer": -2,
+      "clip": ["1", 1]
+    },
+    "class_type": "CLIPSetLastLayer",
+    "_meta": {
+      "title": "CLIP 跳过层 (-2)"
+    }
+  },
+  "15": {
+    "inputs": {
+      "model": ["1", 0],
+      "clip": ["2", 0],
+      "text": "%prompt%"
+    },
+    "class_type": "LoraTagLoader",
+    "_meta": {
+      "title": "自动加载提示词中的角色LoRA"
+    }
+  },
+  "3": {
+    "inputs": {
+      "text": ["15", 2],
+      "clip": ["15", 1]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "正面提示词"
+    }
+  },
+  "4": {
+    "inputs": {
+      "text": "%negative_prompt%",
+      "clip": ["15", 1]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "负面提示词"
+    }
+  },
+  "5": {
+    "inputs": {
+      "width": "%width%",
+      "height": "%height%",
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "初始分辨率"
+    }
+  },
+  "6": {
+    "inputs": {
+      "seed": "%seed%",
+      "steps": "%steps%",
+      "cfg": "%cfg_scale%",
+      "sampler_name": "%sampler_name%",
+      "scheduler": "%scheduler%",
+      "denoise": 1,
+      "model": ["15", 0],
+      "positive": ["3", 0],
+      "negative": ["4", 0],
+      "latent_image": ["5", 0]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "第一轮采样"
+    }
+  },
+  "7": {
+    "inputs": {
+      "samples": ["6", 0],
+      "vae": ["1", 2]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "第一轮VAE解码"
+    }
+  },
+  "8": {
+    "inputs": {
+      "model_name": "4x-UltraSharp.pth"
+    },
+    "class_type": "UpscaleModelLoader",
+    "_meta": {
+      "title": "加载高清放大模型"
+    }
+  },
+  "9": {
+    "inputs": {
+      "upscale_model": ["8", 0],
+      "image": ["7", 0]
+    },
+    "class_type": "ImageUpscaleWithModel",
+    "_meta": {
+      "title": "4x超分放大"
+    }
+  },
+  "10": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "scale_by": 0.375,
+      "image": ["9", 0]
+    },
+    "class_type": "ImageScaleBy",
+    "_meta": {
+      "title": "缩放到1.5x目标分辨率"
+    }
+  },
+  "11": {
+    "inputs": {
+      "pixels": ["10", 0],
+      "vae": ["1", 2]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "高清VAE编码"
+    }
+  },
+  "12": {
+    "inputs": {
+      "seed": "%seed%",
+      "steps": 14,
+      "cfg": "%cfg_scale%",
+      "sampler_name": "%sampler_name%",
+      "scheduler": "%scheduler%",
+      "denoise": 0.45,
+      "model": ["15", 0],
+      "positive": ["3", 0],
+      "negative": ["4", 0],
+      "latent_image": ["11", 0]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "第二轮高清重绘 (Hires.fix)"
+    }
+  },
+  "13": {
+    "inputs": {
+      "samples": ["12", 0],
+      "vae": ["1", 2]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "最终VAE解码"
+    }
+  },
+  "14": {
+    "inputs": {
+      "filename_prefix": "chatu8_hires",
+      "images": ["13", 0]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存高清图像"
+    }
+  }
+}

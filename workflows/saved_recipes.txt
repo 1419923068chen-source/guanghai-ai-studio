@@ -1,0 +1,5 @@
+=== V1 (已记住基准版: fuyufei_exact_artists_00001_.png) ===
+Model: waiNSFWIllustrious_v14.safetensors
+LoRA: <lora:fuyufei_gh:0.95> fuyufei_gh
+Style: (konya_karasue:0.75), (wanke:0.4), (houkisei:0.4), (bai_qi-qsr:0.7), (okayusonmu:0.5), (sola_\(solo0730\):0.3), (channel:0.3)
+Sampler: euler_ancestral | Scheduler: normal | Steps: 28 | CFG: 6.0 | Hires 1.5x denoise: 0.45

@@ -1,0 +1,17 @@
+# Secrets & local config
+config.json
+.env
+*.key
+
+# Models, datasets & outputs
+*.safetensors
+*.ckpt
+*.pth
+*.onnx
+*.npz
+datasets/
+output/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

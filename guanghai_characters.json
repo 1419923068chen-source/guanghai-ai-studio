@@ -1,0 +1,135 @@
+{
+  "fuyufei": {
+    "cn": "傅雨霏",
+    "zip_folder": "傅雨霏 (fuyufei)",
+    "lora": "fuyufei_gh",
+    "trained": true,
+    "tags": "<lora:fuyufei_gh:0.95> fuyufei_gh, 1girl, solo, slender, narrow waist, pale skin, (medium breasts:1.15), perky breasts, (silver hair:1.15), grey hair, medium hair, wolf cut, (aqua hair tips, blue inner hair:1.15), dark hair roots, (light purple eyes:1.2), half-closed eyes, long eyelashes"
+  },
+  "tangying": {
+    "cn": "唐瑛",
+    "zip_folder": "唐瑛 (tangying)",
+    "lora": "tangying_gh",
+    "trained": true,
+    "tags": "<lora:tangying_gh:0.95> tangying_gh, 1girl, solo, slender waist, curvaceous, large breasts, full perky breasts, round hips, (warm chestnut brown hair:1.2), medium shoulder-length wavy hair, curly flipped hair ends, half updo, long sidelocks, (warm brown eyes:1.2), gentle half-closed eyes, long eyelashes, pearl stud earrings, gentle warm smile"
+  },
+  "luxinghe": {
+    "cn": "陆星禾",
+    "zip_folder": "陆星禾 (luxinghe)",
+    "lora": "luxinghe_gh",
+    "trained": true,
+    "tags": "<lora:luxinghe_gh:0.95> luxinghe_gh, 1girl, solo, mature female, tall, slender waist, long straight legs, pale skin, large breasts, full perky breasts, (pale blonde hair:1.2), long straight hair, blunt bangs, (amber eyes:1.2), round thin gold-rimmed glasses, gold drop earrings, mole under mouth, red nails, glamorous"
+  },
+  "songzhi": {
+    "cn": "宋稚",
+    "zip_folder": "宋稚 (songzhi)",
+    "lora": "songzhi_gh",
+    "trained": true,
+    "tags": "<lora:songzhi_gh:0.95> songzhi_gh, 1girl, solo, petite, narrow waist, pale skin, large breasts, full round perky breasts, curvy hips, (black hair:1.25), (medium shoulder-length layered hair:1.2), curly flipped ends, blunt bangs, (vivid blue inner hair:1.2), (bright blue eyes:1.25), large expressive eyes, long eyelashes, colorful nail polish"
+  },
+  "yeqingxuan": {
+    "cn": "叶轻璇",
+    "zip_folder": "叶轻璇 (yeqingxuan)",
+    "lora": "yeqingxuan_gh",
+    "trained": true,
+    "tags": "<lora:yeqingxuan_gh:1.0> yeqingxuan_gh, 1girl, solo, tall, slender, long legs, narrow waist, toned stomach, pale skin, (large breasts:1.25), (full round breasts:1.15), (very long straight black hair:1.2), (hime cut:1.2), (heavy blunt bangs:1.2), (tsurime:1.3), (sharp purple eyes:1.3), thick eyelashes, multiple silver ear piercings, black leather choker with buckle"
+  },
+  "zhouzixin": {
+    "cn": "周梓欣",
+    "zip_folder": "周梓欣 (zhouzixin)",
+    "lora": "zhouzixin_gh",
+    "trained": true,
+    "tags": "<lora:zhouzixin_gh:0.95> zhouzixin_gh, 1girl, solo, slender, narrow waist, pale skin, medium breasts, perky breasts, (short dark purple-black hair:1.2), messy bob hair, (heavy blunt bangs:1.15), twin silver hairpins, (bright green eyes:1.2), tsurime, cool subtle expression"
+  },
+  "shenci": {
+    "cn": "沈辞",
+    "zip_folder": "沈辞 (shenci)",
+    "lora": "shenci_gh",
+    "trained": true,
+    "tags": "<lora:shenci_gh:0.95> shenci_gh, 1girl, solo, slender, narrow waist, long legs, pale skin, medium breasts, perky breasts, (light ash brown hair:1.2), voluminous long wavy curly hair, (short blunt bangs:1.15), (vivid pink eyes:1.25), pink eyeshadow, sharp eyeliner, glossy lips, silver drop earrings, red nails"
+  },
+  "sumanli": {
+    "cn": "苏曼丽",
+    "zip_folder": "苏曼丽 (sumanli)",
+    "lora": "sumanli_gh",
+    "trained": true,
+    "tags": "<lora:sumanli_gh:0.95> sumanli_gh, 1girl, solo, mature female, tall, voluptuous, narrow waist, pale glowing skin, large breasts, plump full breasts, curvy hips, (rich dark brown hair:1.2), long wavy curly hair, blunt bangs, (bright purple eyes:1.25), pink eyeshadow, glossy coral-red lips, silver diamond drop earrings"
+  },
+  "wangzhiyao": {
+    "cn": "王知遥",
+    "zip_folder": "王知遥 (wangzhiyao)",
+    "lora": "wangzhiyao_gh",
+    "trained": true,
+    "tags": "<lora:wangzhiyao_gh:0.95> wangzhiyao_gh, 1girl, solo, mature female, toned slender waist, long legs, pale skin, medium breasts, firm perky round breasts, (dark wine-red hair:1.3), burgundy hair, low hair bun, hairpin, parted bangs, long sidelock, (amber eyes:1.25), silver under-rim glasses, red lipstick, elegant authoritative aura"
+  },
+  "tianyuxin": {
+    "cn": "田雨欣",
+    "zip_folder": "田雨欣 (tianyuxin)",
+    "lora": "tianyuxin_gh",
+    "trained": true,
+    "tags": "<lora:tianyuxin_gh:0.9> tianyuxin_gh, 1girl, mature female, tall, voluptuous, plump hips, large breasts, heavy full breasts, (warm brown hair:1.2), long wavy hair, parted bangs, twin gold hairpins, (bright green eyes:1.2), pearl earrings, red lipstick, elegant teacher aura"
+  },
+  "pangyongxuan": {
+    "cn": "庞咏萱",
+    "zip_folder": "庞咏萱 (pangyongxuan)",
+    "lora": "pangyongxuan_gh",
+    "trained": true,
+    "tags": "<lora:pangyongxuan_gh:0.95> pangyongxuan_gh, 1girl, solo, slender waist, pale skin, medium breasts, soft breasts, (black hair:1.2), (medium hair, shoulder-length hair:1.25), wavy hair ends, fluffy bangs, (dark brown eyes:1.2), gentle shy expression"
+  },
+  "linqianhui": {
+    "cn": "林千惠",
+    "zip_folder": "林千惠 (linqianhui)",
+    "lora": "linqianhui_gh",
+    "trained": true,
+    "tags": "<lora:linqianhui_gh:0.95> linqianhui_gh, 1girl, solo, petite, curvaceous, pale skin, (large breasts:1.35), (huge breasts:1.15), full round breasts, (dark brown hair:1.25), wavy long hair, two side up, (pink ribbon, hair ribbon:1.1), (hairclip:1.1), sidelocks, (bright green eyes:1.25), sweet expression"
+  },
+  "liuyunshu": {
+    "cn": "刘云舒",
+    "zip_folder": "刘云舒 (liuyunshu)",
+    "lora": "liuyunshu_gh",
+    "trained": true,
+    "tags": "<lora:liuyunshu_gh:0.9> liuyunshu_gh, 1girl, slender, narrow waist, pale porcelain skin, small breasts, perky breasts, (black hair:1.1), (pale blonde inner hair:1.1), long hair, blunt bangs, (bright blue eyes:1.2), red triangle earrings, cool noble aura"
+  },
+  "suqibai": {
+    "cn": "苏启白",
+    "zip_folder": "苏启白 (suqibai)",
+    "lora": "suqibai_gh",
+    "trained": true,
+    "tags": "<lora:suqibai_gh:0.9> suqibai_gh, 1girl, slender, delicate frame, oval face, mole under right eye, medium breasts, (very long straight black hair:1.1), dark blue hair ribbon, (warm brown eyes:1.1), silver cross earrings, refined aura"
+  },
+  "hina": {
+    "cn": "绫小路阳菜",
+    "zip_folder": "绫小路阳菜 (hina)",
+    "lora": "hina_gh",
+    "trained": true,
+    "tags": "<lora:hina_gh:0.9> hina_gh, 1girl, petite, slender, pale skin, small breasts, perky breasts, (dark brown-black hair:1.1), short bob hair, side braid, ahoge, blunt bangs, (bright pink eyes:1.2), delicate eyelashes, shy smile"
+  },
+  "zhongxiaosi": {
+    "cn": "钟晓司",
+    "zip_folder": "钟晓司 (zhongxiaosi)",
+    "lora": "zhongxiaosi_gh",
+    "trained": true,
+    "tags": "<lora:zhongxiaosi_gh:0.9> zhongxiaosi_gh, 1girl, petite, slim, pale skin, small breasts, perky breasts, (black hair:1.15), high ponytail, (golden yellow gradient hair tips:1.2), (white ribbon, hair ribbon:1.25), black-framed glasses, (amber eyes:1.2), dimples"
+  },
+  "luyouning": {
+    "cn": "陆攸宁",
+    "zip_folder": "陆攸宁 (luyouning)",
+    "lora": "luyouning_gh",
+    "trained": true,
+    "tags": "<lora:luyouning_gh:0.9> luyouning_gh, 1girl, petite, pale milky skin, round cute face, large breasts, heavy full breasts, plump thighs, (bright blonde hair:1.2), long high twintails, (red ribbon, hair ribbon:1.15), blunt bangs, (amber eyes:1.2)"
+  },
+  "caichuchu": {
+    "cn": "蔡楚楚",
+    "zip_folder": "蔡楚楚 (caichuchu)",
+    "lora": "caichuchu_gh",
+    "trained": true,
+    "tags": "<lora:caichuchu_gh:0.9> caichuchu_gh, 1girl, petite, slender, soft cheeks, left cheek dimple, small breasts, (black-brown short bob hair:1.1), inward-curled hair, white cat hairclip on left, (warm brown eyes:1.1)"
+  },
+  "yening": {
+    "cn": "叶凝",
+    "zip_folder": "叶凝 (yening)",
+    "lora": "yening_gh",
+    "trained": true,
+    "tags": "<lora:yening_gh:0.9> yening_gh, 1girl, petite, narrow thin frame, flat chest, very small breasts, (black hair:1.1), low twintails, light pink hair ribbons, blunt bangs, (soft purple eyes:1.2), round face, shy gentle expression"
+  }
+}

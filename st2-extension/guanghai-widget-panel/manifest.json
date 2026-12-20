@@ -1,0 +1,10 @@
+{
+    "display_name": "广海生图悬浮窗",
+    "loading_order": 20,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "Guanghai",
+    "version": "1.0.0"
+}

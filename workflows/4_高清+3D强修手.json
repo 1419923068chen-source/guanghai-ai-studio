@@ -1,0 +1,569 @@
+{
+  "1": {
+    "inputs": {
+      "ckpt_name": "%MODEL_NAME%"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "加载大模型 (Illustrious)"
+    }
+  },
+  "2": {
+    "inputs": {
+      "stop_at_clip_layer": -2,
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "class_type": "CLIPSetLastLayer",
+    "_meta": {
+      "title": "CLIP 跳过层 (-2)"
+    }
+  },
+  "15": {
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "%prompt%"
+    },
+    "class_type": "LoraTagLoader",
+    "_meta": {
+      "title": "自动加载角色LoRA"
+    }
+  },
+  "3": {
+    "inputs": {
+      "text": [
+        "15",
+        2
+      ],
+      "clip": [
+        "15",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "正面提示词"
+    }
+  },
+  "4": {
+    "inputs": {
+      "text": "%negative_prompt%",
+      "clip": [
+        "15",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "负面提示词"
+    }
+  },
+  "5": {
+    "inputs": {
+      "width": "%width%",
+      "height": "%height%",
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "初始分辨率"
+    }
+  },
+  "6": {
+    "inputs": {
+      "seed": "%seed%",
+      "steps": "%steps%",
+      "cfg": "%cfg_scale%",
+      "sampler_name": "%sampler_name%",
+      "scheduler": "%scheduler%",
+      "denoise": 1,
+      "model": [
+        "15",
+        0
+      ],
+      "positive": [
+        "43",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "latent_image": [
+        "5",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "第一轮采样"
+    }
+  },
+  "7": {
+    "inputs": {
+      "samples": [
+        "6",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "第一轮VAE解码"
+    }
+  },
+  "8": {
+    "inputs": {
+      "model_name": "4x-UltraSharp.pth"
+    },
+    "class_type": "UpscaleModelLoader",
+    "_meta": {
+      "title": "加载超分模型"
+    }
+  },
+  "9": {
+    "inputs": {
+      "upscale_model": [
+        "8",
+        0
+      ],
+      "image": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "ImageUpscaleWithModel",
+    "_meta": {
+      "title": "4x超分放大"
+    }
+  },
+  "10": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "scale_by": 0.375,
+      "image": [
+        "9",
+        0
+      ]
+    },
+    "class_type": "ImageScaleBy",
+    "_meta": {
+      "title": "缩放到1.5x分辨率"
+    }
+  },
+  "11": {
+    "inputs": {
+      "pixels": [
+        "10",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "高清VAE编码"
+    }
+  },
+  "12": {
+    "inputs": {
+      "seed": "%seed%",
+      "steps": 14,
+      "cfg": "%cfg_scale%",
+      "sampler_name": "%sampler_name%",
+      "scheduler": "%scheduler%",
+      "denoise": 0.38,
+      "model": [
+        "15",
+        0
+      ],
+      "positive": [
+        "43",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "latent_image": [
+        "11",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "第二轮高清重绘"
+    }
+  },
+  "13": {
+    "inputs": {
+      "samples": [
+        "12",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "高清VAE解码"
+    }
+  },
+  "20": {
+    "inputs": {
+      "model_name": "bbox/hand_yolov8n.pt"
+    },
+    "class_type": "UltralyticsDetectorProvider",
+    "_meta": {
+      "title": "手部检测模型 (hand_yolov8n)"
+    }
+  },
+  "22": {
+    "inputs": {
+      "model_name": "bbox/face_yolov8n.pt"
+    },
+    "class_type": "UltralyticsDetectorProvider",
+    "_meta": {
+      "title": "脸部检测模型 (face_yolov8n)"
+    }
+  },
+  "23": {
+    "inputs": {
+      "guide_size": 768,
+      "guide_size_for": true,
+      "max_size": 1024,
+      "seed": "%seed%",
+      "steps": 16,
+      "cfg": "%cfg_scale%",
+      "sampler_name": "%sampler_name%",
+      "scheduler": "%scheduler%",
+      "denoise": 0.25,
+      "feather": 8,
+      "noise_mask": true,
+      "force_inpaint": true,
+      "bbox_threshold": 0.35,
+      "bbox_dilation": 10,
+      "bbox_crop_factor": 2.2,
+      "sam_detection_hint": "center-1",
+      "sam_dilation": 0,
+      "sam_threshold": 0.93,
+      "sam_bbox_expansion": 0,
+      "sam_mask_hint_threshold": 0.7,
+      "sam_mask_hint_use_negative": "False",
+      "drop_size": 10,
+      "wildcard": "",
+      "cycle": 1,
+      "image": [
+        "21",
+        0
+      ],
+      "model": [
+        "15",
+        0
+      ],
+      "clip": [
+        "15",
+        1
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "positive": [
+        "43",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "bbox_detector": [
+        "22",
+        0
+      ]
+    },
+    "class_type": "FaceDetailer",
+    "_meta": {
+      "title": "自动精修脸部 (FaceDetailer)"
+    }
+  },
+  "24": {
+    "inputs": {
+      "model_name": "bbox/foot_anime_yolo11m_v3.pt"
+    },
+    "class_type": "UltralyticsDetectorProvider",
+    "_meta": {
+      "title": "足部检测模型 (foot_anime_yolo11m)"
+    }
+  },
+  "25": {
+    "inputs": {
+      "guide_size": 768,
+      "guide_size_for": true,
+      "max_size": 1024,
+      "seed": "%seed%",
+      "steps": 18,
+      "cfg": "%cfg_scale%",
+      "sampler_name": "%sampler_name%",
+      "scheduler": "%scheduler%",
+      "denoise": 0.43,
+      "feather": 12,
+      "noise_mask": true,
+      "force_inpaint": true,
+      "bbox_threshold": 0.4,
+      "bbox_dilation": 16,
+      "bbox_crop_factor": 2.8,
+      "sam_detection_hint": "center-1",
+      "sam_dilation": 0,
+      "sam_threshold": 0.93,
+      "sam_bbox_expansion": 0,
+      "sam_mask_hint_threshold": 0.7,
+      "sam_mask_hint_use_negative": "False",
+      "drop_size": 10,
+      "wildcard": "",
+      "cycle": 1,
+      "image": [
+        "23",
+        0
+      ],
+      "model": [
+        "15",
+        0
+      ],
+      "clip": [
+        "15",
+        1
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "positive": [
+        "43",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "bbox_detector": [
+        "24",
+        0
+      ]
+    },
+    "class_type": "FaceDetailer",
+    "_meta": {
+      "title": "自动精修足部 (FootDetailer)"
+    }
+  },
+  "14": {
+    "inputs": {
+      "filename_prefix": "chatu8_handfix",
+      "images": [
+        "25",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存精修图像"
+    }
+  },
+  "30": {
+    "class_type": "BboxDetectorSEGS",
+    "inputs": {
+      "bbox_detector": [
+        "20",
+        0
+      ],
+      "image": [
+        "13",
+        0
+      ],
+      "threshold": 0.35,
+      "dilation": 16,
+      "crop_factor": 3.0,
+      "drop_size": 10,
+      "labels": "all"
+    },
+    "_meta": {
+      "title": "手部区域检测 (SEGS)"
+    }
+  },
+  "31": {
+    "class_type": "MeshGraphormer-DepthMapPreprocessor",
+    "inputs": {
+      "image": [
+        "13",
+        0
+      ],
+      "mask_bbox_padding": 30,
+      "resolution": 768,
+      "mask_type": "based_on_depth",
+      "mask_expand": 5,
+      "rand_seed": 88,
+      "detect_thr": 0.55,
+      "presence_thr": 0.55
+    },
+    "_meta": {
+      "title": "MeshGraphormer 3D手部深度图"
+    }
+  },
+  "32": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "controlnet-depth-sdxl-1.0-small.safetensors"
+    },
+    "_meta": {
+      "title": "加载轻量 SDXL Depth ControlNet"
+    }
+  },
+  "33": {
+    "class_type": "ImpactControlNetApplySEGS",
+    "inputs": {
+      "segs": [
+        "30",
+        0
+      ],
+      "control_net": [
+        "32",
+        0
+      ],
+      "strength": 0.5,
+      "control_image": [
+        "31",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "3D深度约束应用到手部SEGS"
+    }
+  },
+  "21": {
+    "class_type": "DetailerForEach",
+    "inputs": {
+      "image": [
+        "13",
+        0
+      ],
+      "segs": [
+        "33",
+        0
+      ],
+      "model": [
+        "15",
+        0
+      ],
+      "clip": [
+        "15",
+        1
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "guide_size": 768,
+      "guide_size_for": true,
+      "max_size": 1024,
+      "seed": "%seed%",
+      "steps": 20,
+      "cfg": "%cfg_scale%",
+      "sampler_name": "%sampler_name%",
+      "scheduler": "%scheduler%",
+      "positive": [
+        "43",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "denoise": 0.4,
+      "feather": 12,
+      "noise_mask": true,
+      "force_inpaint": true,
+      "wildcard": "",
+      "cycle": 1
+    },
+    "_meta": {
+      "title": "3D约束精修手部 (DetailerForEach)"
+    }
+  },
+  "40": {
+    "class_type": "BNK_CutoffBasePrompt",
+    "inputs": {
+      "text": [
+        "15",
+        2
+      ],
+      "clip": [
+        "15",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Cutoff 基础提示词"
+    }
+  },
+  "41": {
+    "class_type": "BNK_CutoffSetRegions",
+    "inputs": {
+      "clip_regions": [
+        "40",
+        0
+      ],
+      "region_text": "silver hair\ngrey hair\naqua hair tips\nblue gradient hair ends\nwarm chestnut brown hair\nvivid blue inner hair\nshort dark purple-black hair\nlight ash brown hair\nrich dark brown hair\ndark wine-red hair\nburgundy hair\npale blonde hair",
+      "target_text": "silver grey aqua blue chestnut brown purple-black ash wine-red burgundy blonde",
+      "weight": 1.0
+    },
+    "_meta": {
+      "title": "Cutoff 女主发色隔离"
+    }
+  },
+  "42": {
+    "class_type": "BNK_CutoffSetRegions",
+    "inputs": {
+      "clip_regions": [
+        "41",
+        0
+      ],
+      "region_text": "short black hair\nstraight short hair\nlayered bangs",
+      "target_text": "black",
+      "weight": 1.0
+    },
+    "_meta": {
+      "title": "Cutoff 男主黑发隔离"
+    }
+  },
+  "43": {
+    "class_type": "BNK_CutoffRegionsToConditioning",
+    "inputs": {
+      "clip_regions": [
+        "42",
+        0
+      ],
+      "mask_token": "",
+      "strict_mask": 1.0,
+      "start_from_masked": 1.0
+    },
+    "_meta": {
+      "title": "Cutoff 防串色条件输出"
+    }
+  }
+}
